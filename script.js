@@ -14,8 +14,9 @@ function handleClick(e) {
     console.log(cell)
     currentClass = circleTurn ? 'circle' : 'x'
     cell.classList.add(currentClass)
-    testWinning(currentClass)
-    checkDraw()
+    if(!testWinning(currentClass)) {
+        checkDraw()
+    }
     circleTurn = !circleTurn
 }
 
@@ -42,6 +43,7 @@ function testWinning(currentClass) {
         winningMsg.children[0].innerText = `${currentClass.toUpperCase()} Won`
         winningMsg.classList.add('show')
     }
+    return win
 }
 function checkDraw() {  
     if([...cellElements]
